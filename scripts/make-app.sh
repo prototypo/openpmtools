@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds build/OpenPMTools.app and installs pmt to ~/.local/bin.
+# Builds build/OpenPMTools.app. The pmt command is now built and installed by the frequent-finder repository.
 # --install also copies the app to /Applications.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -45,9 +45,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 codesign --force --sign - "$APP"
 
-mkdir -p "$HOME/.local/bin"
-cp "$BIN/pmt" "$HOME/.local/bin/pmt"
-echo "Built $APP; installed pmt to ~/.local/bin/pmt"
+echo "Built $APP"
 
 if [[ "${1:-}" == "--install" ]]; then
     rm -rf /Applications/OpenPMTools.app
